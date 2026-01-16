@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Inter', sans-serif;
+
+    /* Soft modern background */
+    background: radial-gradient(circle at top, #eef2ff, #f8fafc);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #0f172a;
+}
+
+/* Card container */
+.card {
+    background: white;
+    padding: 32px;
+    width: 340px;
+    border-radius: 16px;
+
+    /* Soft depth */
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.08),
+        0 2px 6px rgba(0,0,0,0.04);
+
+    text-align: center;
+
+    /* Floating feel */
+    transform: translateY(-6px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow:
+        0 30px 60px rgba(0,0,0,0.12),
+        0 6px 12px rgba(0,0,0,0.06);
+}
+
+/* Title */
+h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+/* Subtitle */
+.hint {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 18px;
+
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 10px 20px rgba(99,102,241,0.35);
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 6px 12px rgba(99,102,241,0.3);
+}
+
+/* Result text */
+#result {
+    margin-top: 18px;
+    font-weight: 600;
+    min-height: 20px;
+    transition: color 0.3s ease;
+}
+
+/* Score */
+#score {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #475569;
+}
+/* Subtle celebration effects (CSS only) */
+
+/* Result text animation */
+#result {
+    animation: resultPop 0.4s ease;
+}
+
+@keyframes resultPop {
+    0% {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button success feel */
+button:active {
+    transform: scale(0.97);
+}
+
+/* Card gentle glow */
+.card {
+    position: relative;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        rgba(99,102,241,0.25),
+        rgba(79,70,229,0.25),
+        rgba(99,102,241,0.25)
+    );
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Glow appears when user interacts */
+.card:hover::after {
+    opacity: 1;
+}
+
+
